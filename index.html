@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1018">
+<meta name="description" content="ติดตามความคืบหน้าการเกลาภาษาไทยของ SUBFORALL">
+<title>SUBFORALL — Translation Progress</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1018;--panel:#111b27;--line:#293a47;--muted:#9aaebd;--ink:#edf8fa;--accent:#59e4c6}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#12312e 0%,transparent 55%),var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);display:grid;place-items:center;padding:28px 18px}main{width:min(100%,480px)}header{display:flex;align-items:center;gap:12px;margin-bottom:25px}.mark{width:42px;height:42px;border:1px solid #3d8077;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:#142d2c}.brand{font-size:20px;font-weight:800;letter-spacing:2px}.subtitle{color:var(--muted);font-size:12px;letter-spacing:1.1px;margin-top:2px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px 24px;box-shadow:0 22px 60px #0004}.eyebrow{color:var(--muted);font-size:14px}.percent{display:flex;align-items:baseline;gap:5px;font-size:clamp(54px,14vw,80px);font-weight:760;letter-spacing:-4px;line-height:1.15;margin:12px 0 24px;color:var(--accent);font-variant-numeric:tabular-nums}.percent small{font-size:.43em;letter-spacing:0}.track{height:10px;background:#263744;border-radius:999px;overflow:hidden}.bar{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .5s ease}.divider{height:1px;background:var(--line);margin:30px 0 24px}.date{font-size:clamp(20px,5.4vw,27px);font-weight:700;margin-top:9px;line-height:1.45}.clock{font-size:36px;font-weight:720;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin-top:3px}.zone{font-size:12px;color:var(--muted);margin-top:8px}.footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.8;margin-top:20px}.notice{color:#e9bb82}.hidden{display:none}@media(prefers-reduced-motion:reduce){.bar{transition:none}} 
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 7h22v15H15l-5 4v-4H5z" stroke-linejoin="round"/><path d="M10 13h12M10 17h8"/></svg></div><div><div class="brand">SUBFORALL</div><div class="subtitle">THAI TRANSLATION PROJECT</div></div></header>
+<section class="panel" aria-label="ความคืบหน้าการเกลาภาษาไทย">
+<div class="eyebrow">ความคืบหน้าการเกลาภาษาไทย</div>
+<div class="percent" aria-live="polite"><span id="percent">0.078</span><small>%</small></div>
+<div class="track" id="track" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0.078"><div class="bar" id="bar" style="width:0.078%"></div></div>
+<div class="divider"></div>
+<div class="eyebrow" id="etaLabel">คาดว่าจะเสร็จ</div>
+<div class="date" id="date">17 ธันวาคม 2569</div>
+<div class="clock" id="clock">07:52 น.</div>
+<div class="zone">เวลาไทย (ICT · UTC+7) · เป็นเวลาประมาณการ</div>
+</section>
+<footer class="footer"><div id="updated">ข้อมูล ณ 14 ธ.ค. 2569 · 00:42 น.</div><div id="notice" class="notice">ข้อมูลล่าสุดจากภาพที่ได้รับ — ยังไม่เชื่อมระบบสด</div></footer>
+</main>
+<script>
+'use strict';
+const snapshot={percent:0.078,estimated_finish:'2026-12-17T07:52:00+07:00',updated_at:'2026-12-14T00:42:30+07:00'};
+const $=id=>document.getElementById(id);
+const tz='Asia/Bangkok';
+const dateFmt=new Intl.DateTimeFormat('th-TH-u-ca-buddhist',{timeZone:tz,day:'numeric',month:'long',year:'numeric'});
+const shortFmt=new Intl.DateTimeFormat('th-TH-u-ca-buddhist',{timeZone:tz,day:'numeric',month:'short',year:'numeric'});
+const timeFmt=new Intl.DateTimeFormat('th-TH',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const validDate=s=>typeof s==='string' && /(?:Z|[+-]\d\d:\d\d)$/.test(s) && Number.isFinite(Date.parse(s));
+let current=snapshot,source='snapshot';
+function validate(p){if(!p||typeof p.percent!=='number'||!Number.isFinite(p.percent)||p.percent<0||p.percent>100||!validDate(p.updated_at)||!(p.estimated_finish===null||validDate(p.estimated_finish)))throw Error('Invalid progress');return p;}
+function render(p,mode){current=p;source=mode;let n=p.percent===100?'100':(Math.floor(p.percent*1000)/1000).toFixed(3);$('percent').textContent=n;$('bar').style.width=p.percent+'%';$('track').setAttribute('aria-valuenow',p.percent);$('updated').textContent='ข้อมูล ณ '+shortFmt.format(new Date(p.updated_at))+' · '+timeFmt.format(new Date(p.updated_at))+' น.';
+$('etaLabel').textContent=p.percent===100?'สถานะ':'คาดว่าจะเสร็จ';
+if(p.percent===100){$('date').textContent='เกลาภาษาเสร็จแล้ว';$('clock').textContent='';}else if(p.estimated_finish){$('date').textContent=dateFmt.format(new Date(p.estimated_finish));$('clock').textContent=timeFmt.format(new Date(p.estimated_finish))+' น.';}else{$('date').textContent='ยังไม่สามารถประเมินได้';$('clock').textContent='';}
+let message='';if(mode==='snapshot')message='ข้อมูลจากภาพที่ได้รับ — ยังไม่เชื่อมระบบสด';else if(mode==='error')message='เชื่อมต่อไม่ได้ — แสดงข้อมูลล่าสุดที่มี';else if(p.percent!==100 && p.estimated_finish && Date.parse(p.estimated_finish)<Date.now())message='เวลาประมาณการเดิมผ่านไปแล้ว — รอข้อมูลใหม่';else if(p.percent!==100 && Date.now()-Date.parse(p.updated_at)>30*60000)message='ยังไม่มีข้อมูลใหม่เกิน 30 นาที';else message='ตรวจสอบข้อมูลใหม่ทุก 60 วินาที';$('notice').textContent=message;$('notice').classList.toggle('notice',mode!=='online'||message.includes('รอ')||message.includes('เกิน'));}
+let busy=false;
+async function refresh(){if(busy||location.protocol==='file:')return;busy=true;try{const r=await fetch('./progress.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP');const p=validate(await r.json());if(Date.parse(p.updated_at)<Date.parse(current.updated_at))throw Error('Stale response');render(p,'online');}catch(e){render(current,source==='snapshot'?'snapshot':'error');}finally{busy=false;}}
+render(snapshot,'snapshot');refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+</script>
+</body>
+</html>
